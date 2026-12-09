@@ -9,5 +9,14 @@ resource "aws_rds_shard_group" "rds_shard_groups" {
   publicly_accessible       = each.value.publicly_accessible
   region                    = each.value.region
   tags                      = each.value.tags
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+      delete = timeouts.value.delete
+      update = timeouts.value.update
+    }
+  }
 }
 
